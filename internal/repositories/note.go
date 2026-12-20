@@ -31,7 +31,7 @@ func (r *noteRepository) Create(ctx context.Context, note *models.Note) error {
 
 func (r *noteRepository) GetAll(ctx context.Context) ([]models.Note, error) {
 	var notes []models.Note
-	err := r.db.WithContext(ctx).Find(&notes).Error
+	err := r.db.WithContext(ctx).Order("name asc").Find(&notes).Error
 	return notes, err
 }
 
